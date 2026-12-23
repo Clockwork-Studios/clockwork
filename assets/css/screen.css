@@ -168,7 +168,7 @@ production stylesheet in assets/built/screen.css
     font-weight: 800;
 }
 
-.has-serif-title .site-title {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .site-title {
     font-family: var(--gh-font-heading, var(--font-serif));
 }
 
@@ -191,6 +191,14 @@ production stylesheet in assets/built/screen.css
     font-size: 6rem;
     font-weight: 700;
     line-height: 1.1;
+}
+
+.site-description:first-child {
+    font-family: var(--gh-font-heading, var(--font-sans));
+}
+
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .site-description:first-child {
+    font-family: var(--gh-font-heading, var(--font-serif));
 }
 
 :is(.site-logo, .site-title) + .site-description {
@@ -347,7 +355,7 @@ production stylesheet in assets/built/screen.css
     grid-column-start: 2;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 768px) {
     .is-head-stacked .gh-head-inner {
         padding: 0;
     }
@@ -406,6 +414,7 @@ production stylesheet in assets/built/screen.css
 
 .gh-head-logo {
     display: block;
+    font-family: var(--gh-font-heading, var(--font-sans));
     font-weight: 800;
     font-size: 2.6rem;
     letter-spacing: -0.02em;
@@ -446,13 +455,27 @@ production stylesheet in assets/built/screen.css
     padding: 0;
 }
 
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    vertical-align: middle;
+}
+
+.nav-icon {
+    display: block;
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
 .gh-head-menu .nav li {
     margin: 0;
     padding: 0;
 }
 
 .gh-head-menu .nav a {
-    display: inline-block;
     line-height: 1.7;
     color: inherit;
 }
@@ -651,6 +674,18 @@ production stylesheet in assets/built/screen.css
 /* Mobile Menu Trigger
 /* ---------------------------------------------------------- */
 
+html.gh-navigation-open {
+    overflow: hidden;
+}
+
+.gh-navigation-open body {
+    position: fixed;
+    top: var(--gh-navigation-scroll-top);
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
 .gh-burger {
     position: relative;
     display: none;
@@ -783,7 +818,8 @@ production stylesheet in assets/built/screen.css
         inset: 0;
         z-index: 3999999;
         height: 100%;
-        overflow-y: scroll;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
         -webkit-overflow-scrolling: touch;
     }
 
@@ -976,6 +1012,7 @@ production stylesheet in assets/built/screen.css
     font-size: 2.6rem;
     font-weight: 800;
     line-height: 1.2;
+    letter-spacing: -0.01em;
 }
 
 .post-card-content-link:hover .post-card-title {
@@ -986,7 +1023,7 @@ production stylesheet in assets/built/screen.css
     margin-top: 0;
 }
 
-.has-serif-title .post-card-title {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .post-card-title {
     font-family: var(--gh-font-heading, var(--font-serif));
     letter-spacing: -0.005em;
 }
@@ -1014,7 +1051,7 @@ production stylesheet in assets/built/screen.css
     word-break: break-word;
 }
 
-.has-sans-body .post-card-excerpt {
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .post-card-excerpt {
     font-family: var(--gh-font-body, var(--font-sans));
 }
 
@@ -1071,7 +1108,6 @@ production stylesheet in assets/built/screen.css
 
 .author-list {
     display: flex;
-    flex-wrap: wrap;
     margin: 0 0 0 4px;
     padding: 0;
     list-style: none;
@@ -1251,7 +1287,7 @@ html.no-infinite-scroll .pagination {
     color: var(--color-darkgrey);
 }
 
-.has-serif-title .article-title {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .article-title {
     font-family: var(--gh-font-heading, var(--font-serif));
 }
 
@@ -1358,7 +1394,7 @@ headings, text, images and lists. We deal with cards lower down. */
     color: var(--color-darkgrey);
 }
 
-.has-serif-title .gh-content > [id] {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-content > [id] {
     font-family: var(--gh-font-heading, var(--font-serif));
 }
 
@@ -1418,7 +1454,7 @@ is the very first element in the post content */
 .gh-content .kg-toggle-card .kg-toggle-content > ol,
 .gh-content .kg-toggle-card .kg-toggle-content > ul,
 .gh-content .kg-toggle-card .kg-toggle-content > p {
-    font-family: var(--gh-font-body, var(--font-serif));
+    font-family: var(--font-serif);
     font-weight: 400;
     font-size: 1.9rem;
     line-height: 1.6em;
@@ -1440,15 +1476,15 @@ is the very first element in the post content */
     font-size: 2.0rem;
 }
 
-.has-sans-body .gh-content > blockquote,
-.has-sans-body .gh-content > ol,
-.has-sans-body .gh-content > ul,
-.has-sans-body .gh-content > dl,
-.has-sans-body .gh-content > p,
-.has-sans-body .gh-content .kg-callout-card .kg-callout-text,
-.has-sans-body .gh-content .kg-toggle-card .kg-toggle-content > ol,
-.has-sans-body .gh-content .kg-toggle-card .kg-toggle-content > ul,
-.has-sans-body .gh-content .kg-toggle-card .kg-toggle-content > p {
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > blockquote,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > ol,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > ul,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > dl,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > p,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-callout-card .kg-callout-text,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-toggle-card .kg-toggle-content > ol,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-toggle-card .kg-toggle-content > ul,
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-toggle-card .kg-toggle-content > p {
     font-family: var(--gh-font-body, var(--font-sans));
 }
 
@@ -1559,17 +1595,32 @@ except for when immediately preceeded by a heading */
     width: 100%;
 }
 
+/* Responsive video embeds - no JavaScript needed */
+.kg-embed-card iframe[src*="youtube.com"],
+.kg-embed-card iframe[src*="youtube-nocookie.com"],
+.kg-embed-card iframe[src*="player.vimeo.com"],
+.kg-embed-card iframe[src*="kickstarter.com"],
+.gh-content iframe[src*="youtube.com"],
+.gh-content iframe[src*="youtube-nocookie.com"],
+.gh-content iframe[src*="player.vimeo.com"],
+.gh-content iframe[src*="kickstarter.com"] {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: auto;
+}
+
 /* This keeps small iamges centered */
 .kg-image-card img {
     margin: auto;
 }
 
 .kg-image[width][height],
-.kg-gallery-image {
+.kg-gallery-image,
+.gh-feature-image {
     cursor: pointer;
 }
 
-.has-serif-title .kg-toggle-card .kg-toggle-heading-text {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .kg-toggle-card .kg-toggle-heading-text {
     font-family: var(--gh-font-heading, var(--font-serif));
 }
 
@@ -1578,11 +1629,11 @@ except for when immediately preceeded by a heading */
 }
 
 .kg-blockquote-alt {
-    font-family: var(--gh-font-body, var(--font-serif));
+    font-family: var(--font-serif);
     color: var(--color-midgrey);
 }
 
-.has-sans-body .kg-blockquote-alt {
+.has-sans-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-blockquote-alt {
     font-family: var(--gh-font-body, var(--font-sans));
 }
 
@@ -1594,7 +1645,7 @@ except for when immediately preceeded by a heading */
     color: color-mod(var(--color-darkgrey) l(-5%));
 }
 
-.has-serif-title .kg-header-card h2.kg-header-card-header {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .kg-header-card h2.kg-header-card-header {
     font-family: var(--gh-font-heading, var(--font-serif));
 }
 
@@ -1680,7 +1731,7 @@ iframe.instagram-media + script + :not([id]) {
     width: auto;
     border-spacing: 0;
     border-collapse: collapse;
-    font-family: var(--gh-font-body, var(--font-sans));
+    font-family: var(--font-sans);
     font-size: 1.6rem;
     white-space: nowrap;
     vertical-align: top;
@@ -1711,13 +1762,13 @@ iframe.instagram-media + script + :not([id]) {
     letter-spacing: 0.2px;
     text-align: left;
     text-transform: uppercase;
-    background-color: color-mod(var(--color-wash) l(+4%));
+    background-color: color-mod(var(--color-wash) lightness(97%));
 }
 
 .gh-content table:not(.gist table) th,
 .gh-content table:not(.gist table) td {
     padding: 6px 12px;
-    border: color-mod(var(--color-wash) l(-1%) s(-5%)) 1px solid;
+    border: color-mod(var(--color-wash) lightness(92%) saturation(39%)) 1px solid;
 }
 
 
@@ -1726,8 +1777,40 @@ iframe.instagram-media + script + :not([id]) {
 
 .article-byline {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 16px;
     margin: min(24px, 5.6vmin) 0 0;
+}
+
+.gh-button-share {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0.5em 1.2em;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 999px;
+    color: rgba(0, 0, 0, 0.85);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.gh-button-share:hover {
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .gh-button-share {
+    color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+html.dark-mode .gh-button-share:hover {
+    border-color: rgba(255, 255, 255, 0.5);
 }
 
 .article-byline-content {
@@ -1775,6 +1858,12 @@ iframe.instagram-media + script + :not([id]) {
 }
 
 @media (max-width: 767px) {
+    .article-byline-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
     .article-byline-content .author-list {
         padding-right: 12px;
     }
@@ -1798,7 +1887,7 @@ iframe.instagram-media + script + :not([id]) {
     font-weight: 800;
 }
 
-.has-serif-title .footer-cta-title {
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .footer-cta-title {
     font-family: var(--gh-font-heading, var(--font-serif));
 }
 
@@ -1934,7 +2023,7 @@ iframe.instagram-media + script + :not([id]) {
 
 .author-profile-meta {
     display: flex;
-    gap: 10px;
+    gap: 12px;
 }
 
 .author-profile-social-link {
@@ -2065,8 +2154,30 @@ iframe.instagram-media + script + :not([id]) {
     display: grid;
     grid-gap: 40px;
     grid-template-columns: auto 1fr auto;
+    align-items: center;
     color: rgba(255,255,255,0.7);
     font-size: 1.3rem;
+}
+
+.site-footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.site-footer-social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.site-footer-social-links a {
+    display: inline-flex;
+}
+
+.site-footer-social-links svg {
+    width: 16px;
+    height: 16px;
 }
 
 .site-footer .copyright a {
@@ -2088,7 +2199,7 @@ iframe.instagram-media + script + :not([id]) {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    margin: 0 0 20px;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
@@ -2133,6 +2244,9 @@ iframe.instagram-media + script + :not([id]) {
     .site-footer .copyright {
         margin-bottom: 16px;
     }
+    .site-footer-center {
+        margin-bottom: 16px;
+    }
 }
 
 
@@ -2150,6 +2264,13 @@ html.dark-mode img {
 
 html.dark-mode kbd {
     background: color-mod(var(--color-darkmode) l(+5%));
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+}
+
+html.dark-mode mark {
+    background-color: rgba(253, 255, 182, 0.2);
+    color: rgba(255, 255, 255, 0.9);
 }
 
 html.dark-mode figcaption a {
@@ -2179,7 +2300,7 @@ html.dark-mode .post-card-image {
 }
 
 html.dark-mode :is(.post-card-tags, .post-card-meta, .article-tag a, .byline-meta-content, .pagination .page-number) {
-    color: color-mod(var(--color-secondary-text) l(-22%));
+    color: var(--color-secondary-text);
 }
 
 html.dark-mode .post-card-featured {
@@ -2257,21 +2378,13 @@ html.dark-mode .gh-content :not(pre) > code {
     color: #fff;
 }
 
-html.dark-mode .gh-content strong {
-    color: #fff;
-}
-
-html.dark-mode .gh-content em {
-    color: #fff;
-}
-
 html.dark-mode .gh-content code {
     color: #fff;
     background: #000;
 }
 
 html.dark-mode hr {
-    border-top-color: color-mod(var(--color-darkmode) l(+8%));
+    border-top-color: #424242;
 }
 
 html.dark-mode .gh-content hr:after {
@@ -2281,6 +2394,10 @@ html.dark-mode .gh-content hr:after {
 
 html.dark-mode figcaption {
     color: rgba(255, 255, 255, 0.6);
+}
+
+html.dark-mode figcaption strong {
+    color: rgba(255, 255, 255, 0.9);
 }
 
 html.dark-mode .gh-content table:not(.gist table) td:first-child {
@@ -2293,12 +2410,12 @@ html.dark-mode .gh-content table:not(.gist table) td:last-child {
 
 html.dark-mode .gh-content table:not(.gist table) th {
     color: rgba(255, 255, 255, 0.85);
-    background-color: color-mod(var(--color-darkmode) l(+8%));
+    background-color: color-mod(var(--color-darkmode) lightness(17%));
 }
 
 html.dark-mode .gh-content table:not(.gist table) th,
 html.dark-mode .gh-content table:not(.gist table) td {
-    border: color-mod(var(--color-darkmode) l(+8%)) 1px solid;
+    border: color-mod(var(--color-darkmode) lightness(17%)) 1px solid;
 }
 
 html.dark-mode .gh-content :is(input, textarea) {
@@ -2326,6 +2443,7 @@ html.dark-mode .kg-header-card h3.kg-header-card-subheader {
 html.dark-mode .kg-bookmark-card a.kg-bookmark-container,
 html.dark-mode .kg-bookmark-card a.kg-bookmark-container:hover {
     background: var(--color-darkmode) !important;
+    color: #fff !important;
 }
 
 html.dark-mode .footer-cta-title {
@@ -2351,6 +2469,13 @@ html.dark-mode .footer-cta-title {
 
     html.auto-color kbd {
         background: color-mod(var(--color-darkmode) l(+5%));
+        border-color: rgba(255, 255, 255, 0.15);
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    html.auto-color mark {
+        background-color: rgba(253, 255, 182, 0.2);
+        color: rgba(255, 255, 255, 0.9);
     }
 
     html.auto-color figcaption a {
@@ -2380,7 +2505,7 @@ html.dark-mode .footer-cta-title {
     }
 
     html.auto-color :is(.post-card-tags, .post-card-meta, .article-tag a, .byline-meta-content, .pagination .page-number) {
-        color: color-mod(var(--color-secondary-text) l(-22%));
+        color: var(--color-secondary-text);
     }
 
     html.auto-color .post-card-featured {
@@ -2436,6 +2561,15 @@ html.dark-mode .footer-cta-title {
         color: #fff;
     }
 
+    html.auto-color .gh-button-share {
+        color: rgba(255, 255, 255, 0.85);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    html.auto-color .gh-button-share:hover {
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
     html.auto-color .no-image .author-social-link a {
         color: rgba(255, 255, 255, 0.75);
     }
@@ -2458,21 +2592,13 @@ html.dark-mode .footer-cta-title {
         color: #fff;
     }
 
-    html.auto-color .gh-content strong {
-        color: #fff;
-    }
-
-    html.auto-color .gh-content em {
-        color: #fff;
-    }
-
     html.auto-color .gh-content code {
         color: #fff;
         background: #000;
     }
 
     html.auto-color hr {
-        border-top-color: color-mod(var(--color-darkmode) l(+8%));
+        border-top-color: #424242;
     }
 
     html.auto-color .gh-content hr:after {
@@ -2482,6 +2608,10 @@ html.dark-mode .footer-cta-title {
 
     html.auto-color figcaption {
         color: rgba(255, 255, 255, 0.6);
+    }
+
+    html.auto-color figcaption strong {
+        color: rgba(255, 255, 255, 0.9);
     }
 
     html.auto-color .gh-content table:not(.gist table) td:first-child {
@@ -2494,12 +2624,12 @@ html.dark-mode .footer-cta-title {
 
     html.auto-color .gh-content table:not(.gist table) th {
         color: rgba(255, 255, 255, 0.85);
-        background-color: color-mod(var(--color-darkmode) l(+8%));
+        background-color: color-mod(var(--color-darkmode) lightness(17%));
     }
 
     html.auto-color .gh-content table:not(.gist table) th,
     html.auto-color .gh-content table:not(.gist table) td {
-        border: color-mod(var(--color-darkmode) l(+8%)) 1px solid;
+        border: color-mod(var(--color-darkmode) lightness(17%)) 1px solid;
     }
 
     html.auto-color .gh-content :is(input, textarea) {
@@ -2527,6 +2657,7 @@ html.dark-mode .footer-cta-title {
     html.auto-color .kg-bookmark-card a.kg-bookmark-container,
     html.auto-color .kg-bookmark-card a.kg-bookmark-container:hover {
         background: var(--color-darkmode) !important;
+        color: #fff !important;
     }
 
     html.auto-color .footer-cta-title {
