@@ -2,7 +2,7 @@
     "name": "clockwork",
     "description": "A modified theme built for Clockwork Studios",
     "demo": "https://demo.ghost.io",
-    "version": "5.12.12",
+    "version": "5.12.13",
     "engines": {
         "ghost": ">=6.0.0",
         "node": ">=22.12.0"
