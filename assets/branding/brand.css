@@ -1,0 +1,74 @@
+/* Clockmark v1: vector homepage lockup and public identity guide. */
+.home-template .site-logo.clockmark-cover-logo {
+    width: clamp(220px, 45vw, 400px);
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    object-fit: contain;
+}
+
+.brand-guide {
+    --brand-red: #631212;
+    --brand-copper: #C17B37;
+    --brand-brass: #E2A25E;
+    --brand-ink: #221B19;
+    --brand-cream: #F6EFE7;
+    --brand-brick: #D77166;
+    width: min(100% - 40px, 1080px);
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 64px) 0 64px;
+    font-family: "Open Sans", sans-serif;
+}
+.brand-guide h1, .brand-guide h2, .brand-guide h3 {
+    margin: 0;
+    font-family: inherit;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+.brand-guide h1 { font-size: clamp(3.6rem, 7vw, 6.2rem); }
+.brand-guide h2 { font-size: clamp(2.6rem, 4vw, 3.6rem); margin-bottom: 12px; }
+.brand-guide h3 { font-size: 1.7rem; letter-spacing: -0.02em; }
+.brand-guide p { margin: 0 0 15px; font-size: 1.65rem; line-height: 1.6; }
+.brand-guide a { text-decoration: underline; text-underline-offset: 3px; }
+.brand-kicker { font-family: ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; font-size: 1.2rem !important; font-weight: 600; opacity: .75; }
+.brand-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(20px,5vw,56px); padding: clamp(24px,5vw,48px); border-radius: 20px; background: var(--brand-ink); color: var(--brand-cream); }
+.brand-hero .brand-kicker { color: var(--brand-brass); opacity: 1; }
+.brand-hero h1 { color: var(--brand-cream); margin: 0 0 16px; }
+.brand-hero img { display: block; width: 100%; max-width: 430px; margin: 0 auto; height: auto; }
+.brand-guide .brand-download { display: inline-flex; gap: 8px; margin-top: 6px; padding: 12px 18px; font-size: 1.4rem; line-height: 1.4; font-weight: 700; background: var(--brand-brass); color: var(--brand-ink); border-radius: 7px; text-decoration: none; }
+.brand-guide .brand-download:focus-visible, .brand-guide a:focus-visible { outline: 3px solid var(--brand-copper); outline-offset: 4px; }
+.brand-section { padding-top: 42px; margin-top: 36px; border-top: 1px solid rgba(150,130,115,.4); }
+.brand-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 24px 0 0; }
+.brand-card { min-width: 0; border: 1px solid rgba(150,130,115,.45); border-radius: 14px; overflow: hidden; }
+.brand-card .brand-preview { height: 205px; padding: 27px; display: flex; align-items: center; justify-content: center; }
+.brand-card .brand-preview img { display: block; width: 100%; max-width: 380px; max-height: 100%; height: auto; object-fit: contain; }
+.brand-card .brand-preview.stacked img { width: auto; max-width: 100%; height: 100%; }
+.brand-card .brand-preview.symbol img { width: 116px; height: 116px; }
+.brand-card .brand-preview.light { background: var(--brand-cream); }
+.brand-card .brand-preview.dark { background: var(--brand-ink); }
+.brand-card-body { padding: 16px 20px 18px; }
+.brand-card-body p { font-size: 1.35rem; margin: 6px 0 0; }
+.brand-card-body a { font-weight: 600; }
+.brand-guide .brand-favicon { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.brand-favicon figure { margin: 0; text-align: center; }
+.brand-favicon img { display: block; margin: 0 auto 6px; }
+.brand-favicon figcaption { font-size: 1.2rem; font-family: ui-monospace, monospace; }
+.brand-swatches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 20px; }
+.brand-swatch { border: 1px solid rgba(150,130,115,.45); border-radius: 12px; overflow: hidden; min-width: 0; }
+.brand-swatch .swatch-color { height: 82px; }
+.brand-swatch .brand-card-body { padding: 12px 15px; }
+.brand-swatch code { font-size: 1.4rem; font-family: ui-monospace, monospace; }
+.brand-rules { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; margin-top: 20px; }
+.brand-rule { border: 1px solid rgba(150,130,115,.45); border-radius: 12px; padding: 20px; }
+.brand-rule ul { margin: 12px 0 0; padding-left: 20px; font-size: 1.5rem; line-height: 1.7; }
+.brand-guide .brand-type { margin-top: 20px; border: 1px solid rgba(150,130,115,.45); border-radius: 12px; padding: 20px; }
+.brand-type p:last-child { margin-bottom: 0; }
+.brand-guide .brand-caption { font-size: 1.25rem; opacity: .8; margin-top: 12px; }
+@media (max-width: 650px) {
+    .brand-guide { width: min(100% - 28px, 1080px); padding-top: 28px; }
+    .brand-hero, .brand-grid, .brand-rules { grid-template-columns: 1fr; }
+    .brand-hero img { max-width: 300px; }
+    .brand-card .brand-preview { height: 170px; }
+    .brand-swatches { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .brand-section { padding-top: 30px; margin-top: 28px; }
+}

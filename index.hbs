@@ -26,7 +26,11 @@ into the {body} of the default.hbs template --}}
         <div class="site-header-inner inner">
             {{#match @custom.navigation_layout "Logo on cover"}}
                 {{#if @site.logo}}
-                    <img class="site-logo" src="{{@site.logo}}" alt="{{@site.title}}">
+                    {{#if @custom.show_clockmark_cover}}
+                        <img class="site-logo clockmark-cover-logo" src="{{asset "branding/clockmark-stacked-dark.svg"}}" alt="{{@site.title}}" width="420" height="261" fetchpriority="high">
+                    {{else}}
+                        <img class="site-logo" src="{{@site.logo}}" alt="{{@site.title}}">
+                    {{/if}}
                 {{else}}
                     <h1 class="site-title">{{@site.title}}</h1>
                 {{/if}}
