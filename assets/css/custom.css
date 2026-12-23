@@ -229,3 +229,138 @@ body {
         width: 100%;
     }
 }
+
+/* Author profiles: the same inset on both custom author pages. */
+.clockwork-author .author-profile {
+    padding-top: clamp(2.8rem, 4vw, 5.6rem);
+}
+
+.clockwork-author .author-profile-content h1 {
+    margin: 0 0 1.2rem;
+    font-size: clamp(3.2rem, 5vw, 4.8rem);
+}
+
+.clockwork-author .author-profile-content p {
+    margin: 0 0 1.6rem;
+}
+
+.author-profile-meta {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+}
+
+.clockwork-author .post-feed {
+    margin-top: 0;
+    padding-top: clamp(2.4rem, 3vw, 4rem);
+}
+
+/* Header and body lie on the same centreline for static pages.
+   Keep individual articles' editorial alignment unchanged. */
+.page-template .article {
+    padding-top: 0;
+}
+
+.page-template .article-header {
+    padding: clamp(3.2rem, 5vw, 6.4rem) 0 clamp(2rem, 3vw, 3.2rem);
+    text-align: center;
+}
+
+/* Dex is a distinct banner, not a homepage-sized cover. */
+.site-header-content.dex-header {
+    min-height: 0;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(2.4rem, 5vw, 6.4rem) clamp(1.6rem, 4vw, 4.8rem);
+}
+
+.dex-header .site-title {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.dex-header .site-logo {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 256px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.dex-collection .dex-section-title {
+    text-align: center;
+    margin: clamp(3.2rem, 5vw, 5.6rem) 0 clamp(2rem, 3vw, 3.2rem);
+}
+
+.dex-collection .post-feed {
+    padding-top: 0;
+}
+
+/* Keep the custom desktop card sizes, but let cards size to
+   their content on small screens instead of multiplying grid row gaps. */
+@media (max-width: 767px) {
+    .post-feed {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: auto;
+        row-gap: clamp(2.4rem, 6vw, 4rem);
+    }
+
+    .post-feed > .post-card {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        min-width: 0;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .post-feed .post-card-image-link {
+        margin-bottom: 1.6rem;
+    }
+
+    .post-card.keep-ratio:not(.post-card-large):not(.post-card-full) .post-card-image {
+        height: auto;
+    }
+
+    /* Legacy HTML columns also need to stack when percentage widths
+       would leave too little room for their text or images. */
+    .gh-content .row > [class^="col-"],
+    .gh-content .row > [class*=" col-"] {
+        float: none;
+        width: 100%;
+        min-width: 0;
+        padding: 1rem 0;
+    }
+}
+
+/* Profile links are now sourced from Ghost's staff settings. */
+.author-profile-social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.author-profile-social-links .author-profile-social-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 2.8rem;
+    min-height: 2.8rem;
+    color: var(--color-darkgrey);
+}
+
+.author-profile-social-links .author-profile-social-link:hover {
+    color: var(--ghost-accent-color);
+}
+
+.author-profile-social-links .author-profile-social-link svg {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+.author-profile-social-links:empty,
+.clockwork-author .post-feed:not(:has(.post-card)) {
+    display: none;
+}
