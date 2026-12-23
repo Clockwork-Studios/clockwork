@@ -30,7 +30,7 @@ into the {body} of the default.hbs template --}}
 <main id="site-main" class="site-main outer">
     <div class="inner posts">
         
-        {{#get "posts" limit="all" filter="tag:dex+tag:clockwork+tag:hash-creature" order="title asc"}}
+        {{#get "posts" limit="100" filter="tag:dex+tag:clockwork+tag:hash-creature" order="title asc"}}
             {{#if posts}}
 
             <h1 class="article-title" style="text-align:center;margin-top:4vmin;">Creatures</h1>
@@ -46,7 +46,7 @@ into the {body} of the default.hbs template --}}
             {{/if}}
         {{/get}}
 
-        {{#get "posts" limit="all" filter="tag:dex+tag:clockwork+tag:-hash-creature+tag:hash-world" order="title asc"}}
+        {{#get "posts" limit="100" filter="tag:dex+tag:clockwork+tag:-hash-creature+tag:hash-world" order="title asc"}}
             {{#if posts}}
                 <h1 class="article-title" style="text-align:center;margin-top:4vmin;">World</h1>
 
@@ -61,7 +61,7 @@ into the {body} of the default.hbs template --}}
             {{/if}}
         {{/get}}
     
-        {{#get "posts" limit="all" filter="tag:dex+tag:clockwork+tag:-hash-creature+tag:-hash-world" order="title asc"}}
+        {{#get "posts" limit="100" filter="tag:dex+tag:clockwork+tag:-hash-creature+tag:-hash-world" order="title asc"}}
             {{#if posts}}
                 <div class="post-feed">
                     {{#foreach posts}}

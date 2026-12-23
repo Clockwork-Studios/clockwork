@@ -6,8 +6,8 @@
     <div class="inner posts">
 
         <header class="author-profile">
-            {{#author}}
-            {{!-- Everything inside the #author tags pulls data from the author --}}
+            {{#with author}}
+            {{!-- Everything inside the author context pulls data from the author --}}
 
             <div class="author-profile-content">
 
@@ -36,16 +36,16 @@
                     {{/if}}
                     <span><a class="author-profile-social-link" href="https://www.instagram.com/april_buttress_/" target="_blank" rel="noopener">April's Instagram</a></span>
                     {{#if twitter}}
-                    <span><a class="author-profile-social-link" href="{{twitter_url}}" target="_blank" rel="noopener">April's Twitter</a></span>
+                    <span><a class="author-profile-social-link" href="{{social_url type="twitter"}}" target="_blank" rel="noopener">April's Twitter</a></span>
                     {{/if}}
                     {{#if facebook}}
-                    <span><a class="author-profile-social-link" href="{{facebook_url}}" target="_blank" rel="noopener">April's Facebook</a></span>
+                    <span><a class="author-profile-social-link" href="{{social_url type="facebook"}}" target="_blank" rel="noopener">April's Facebook</a></span>
                     {{/if}}
                 </div>
 
             </div>
 
-            {{/author}}
+            {{/with}}
         </header>
 
         <div class="post-feed">
