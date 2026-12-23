@@ -1,5 +1,5 @@
 # Clockwork Studios — Clockmark, version 1
-Approved visual identity, December 2026.
+2027 visual identity.
 
 The open gear creates a C, with clock hands at ten past ten.
 Use horizontal for mastheads and compact spaces, stacked for prominent graphics, and the symbol for avatars. Use the transparent standalone Clockmark for browser icons and compact avatars. Leave clear space at least one gear tooth deep around the mark. Never recolour, rotate, stretch, add effects or crowd the artwork. The stacked lockup includes extra space between the symbol and wordmark.
