@@ -3,7 +3,7 @@
 
 <main id="site-main" class="site-main outer">
 <div class="inner posts">
-    <div class="post-feed">
+    <div class="post-feed{{#match @custom.feed_layout "Grid"}} post-feed-masonry{{/match}}">
 
         {{#tag}}
         <section class="post-card post-card-large">

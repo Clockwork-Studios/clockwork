@@ -44,7 +44,7 @@
         </header>
 
         {{#if posts}}
-            <div class="post-feed">
+            <div class="post-feed{{#match @custom.feed_layout "Grid"}} post-feed-masonry{{/match}}">
                 {{#foreach posts}}
                     {{^has tag="#Hidden"}}
                         {{> "post-card"}}
